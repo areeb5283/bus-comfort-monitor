@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus 7924/DH — Comfort Monitor</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-700 via-sky-600 to-blue-500 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/10 backdrop-blur-lg shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold tracking-wide">Bus Comfort Monitor</h1>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-yellow-300">Home</a>
+        <a href="vehicles.html" class="hover:text-yellow-300">Vehicles</a>
+        <a href="maintenance.html" class="hover:text-yellow-300">Maintenance</a>
+        <a href="driver.html" class="hover:text-yellow-300">Driver</a>
+        <a href="conductor.html" class="hover:text-yellow-300">Conductor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-32 max-w-6xl mx-auto px-6">
+    <!-- Bus Info Card -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8">
+      <h2 class="text-3xl font-bold mb-6 text-center text-white">Bus 7924/DH – Tata Marcopolo</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <p><span class="font-semibold">Registration No:</span> MH12-AB-1234</p>
+        <p><span class="font-semibold">PUC Expiry:</span> 12-Nov-2025</p>
+        <p><span class="font-semibold">Insurance Expiry:</span> 18-Dec-2025</p>
+        <p><span class="font-semibold">Fitness Expiry:</span> 20-Jan-2026</p>
+        <p><span class="font-semibold">FASTag ID:</span> FTG102934</p>
+        <p><span class="font-semibold">HSRP Number:</span> HSRP-MH-12345</p>
+      </div>
+    </div>
+
+     <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8">
+      <div class="flex items-center justify-center mb-6">
+        <div class="w-3 h-3 bg-green-400 rounded-full pulse-dot mr-3"></div>
+        <h3 class="text-2xl font-semibold text-center text-white">Live Telemetry</h3>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Location -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">📍 Location</div>
+          <div class="text-lg font-bold" id="location">Mumbai, MH</div>
+        </div>
+
+        <!-- Speed -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">🚀 Speed</div>
+          <div class="text-lg font-bold"><span id="speed">65</span> km/h</div>
+        </div>
+
+        <!-- RPM -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">⚙️ RPM</div>
+          <div class="text-lg font-bold"><span id="rpm">2100</span> rpm</div>
+        </div>
+
+        <!-- Engine Temp -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">🌡️ Engine Temp</div>
+          <div class="text-lg font-bold"><span id="temp">88</span>°C</div>
+        </div>
+
+        <!-- Transmission Gear -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">🔧 Gear</div>
+          <div class="text-lg font-bold">Gear <span id="gear">5</span></div>
+        </div>
+
+        <!-- Brake Pressure -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">🛑 Brake Pressure</div>
+          <div class="text-lg font-bold"><span id="brake">120</span> psi</div>
+        </div>
+
+        <!-- Suspension Pressure -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">🔩 Suspension</div>
+          <div class="text-lg font-bold"><span id="suspension">95</span> psi</div>
+        </div>
+
+        <!-- Fuel Level -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition">
+          <div class="text-sm text-white/70 mb-1">⛽ Fuel Level</div>
+          <div class="text-lg font-bold"><span id="fuel">72</span>%</div>
+        </div>
+
+        <!-- Fuel Economy -->
+        <div class="bg-white/10 p-4 rounded-xl hover:bg-white/20 transition col-span-2 md:col-span-1">
+          <div class="text-sm text-white/70 mb-1">📊 Fuel Economy</div>
+          <div class="text-lg font-bold"><span id="economy">6.8</span> km/L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Issues & Tips -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8">
+      <h3 class="text-2xl font-semibold mb-4 text-center text-white">Issues & Tips</h3>
+      <ul class="space-y-4">
+        <li class="flex justify-between items-center bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">
+          ⚠ Brake wear detected
+          <span class="text-white/80 italic">Check brake pads weekly.</span>
+        </li>
+        <li class="flex justify-between items-center bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">
+          ⚠ Low tire pressure
+          <span class="text-white/80 italic">Monitor tire pressure daily.</span>
+        </li>
+      </ul>
+    </div>
+    
+    <section class="py-12 max-w-7xl mx-auto px-6">
+  <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8">
+    <h3 class="text-2xl font-semibold mb-6 text-white text-center">Complete Bus Maintenance & Health</h3>
+
+    <table class="w-full table-auto border-collapse border border-white/20 text-white/90 rounded-lg">
+      <thead>
+        <tr class="bg-white/10 text-white/80">
+          <th class="px-4 py-2 border border-white/20">Component</th>
+          <th class="px-4 py-2 border border-white/20">Sub-component</th>
+          <th class="px-4 py-2 border border-white/20">Last Checked</th>
+          <th class="px-4 py-2 border border-white/20">Status</th>
+          <th class="px-4 py-2 border border-white/20">Health (%)</th>
+          <th class="px-4 py-2 border border-white/20">Next Service</th>
+          <th class="px-4 py-2 border border-white/20">Notes</th>
+        </tr>
+      </thead>
+      <tbody class="text-white/90">
+        <!-- Engine -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="5" class="px-4 py-2 border border-white/20">Engine</td>
+          <td class="px-4 py-2 border border-white/20">Oil</td>
+          <td class="px-4 py-2 border border-white/20">01-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">92%</td>
+          <td class="px-4 py-2 border border-white/20">01-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Change every 5k km</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Cooling System</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">90%</td>
+          <td class="px-4 py-2 border border-white/20">02-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Check coolant level</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Filters</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">03-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Replace air/fuel filters regularly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Belts & Pulleys</td>
+          <td class="px-4 py-2 border border-white/20">04-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Fair</td>
+          <td class="px-4 py-2 border border-white/20">80%</td>
+          <td class="px-4 py-2 border border-white/20">04-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Replace if worn</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Exhaust</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">93%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No leaks detected</td>
+        </tr>
+
+        <!-- Brakes -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="3" class="px-4 py-2 border border-white/20">Brakes</td>
+          <td class="px-4 py-2 border border-white/20">Brake Pads</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Fair</td>
+          <td class="px-4 py-2 border border-white/20">75%</td>
+          <td class="px-4 py-2 border border-white/20">15-Nov-2025</td>
+          <td class="px-4 py-2 border border-white/20">Wear increasing, monitor</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Brake Discs</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">90%</td>
+          <td class="px-4 py-2 border border-white/20">15-Nov-2025</td>
+          <td class="px-4 py-2 border border-white/20">No cracks</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Brake Fluid</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">15-Feb-2026</td>
+          <td class="px-4 py-2 border border-white/20">Replace every 6 months</td>
+        </tr>
+
+        <!-- Suspension -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="3" class="px-4 py-2 border border-white/20">Suspension</td>
+          <td class="px-4 py-2 border border-white/20">Shocks</td>
+          <td class="px-4 py-2 border border-white/20">30-Sep-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">90%</td>
+          <td class="px-4 py-2 border border-white/20">30-Mar-2026</td>
+          <td class="px-4 py-2 border border-white/20">Check quarterly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Springs</td>
+          <td class="px-4 py-2 border border-white/20">30-Sep-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">92%</td>
+          <td class="px-4 py-2 border border-white/20">30-Mar-2026</td>
+          <td class="px-4 py-2 border border-white/20">No sagging</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Linkages</td>
+          <td class="px-4 py-2 border border-white/20">30-Sep-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">30-Mar-2026</td>
+          <td class="px-4 py-2 border border-white/20">Lubricate monthly</td>
+        </tr>
+
+        <!-- AC / HVAC -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="3" class="px-4 py-2 border border-white/20">AC / HVAC</td>
+          <td class="px-4 py-2 border border-white/20">Compressor</td>
+          <td class="px-4 py-2 border border-white/20">04-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">04-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No unusual noise</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Filters</td>
+          <td class="px-4 py-2 border border-white/20">04-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">92%</td>
+          <td class="px-4 py-2 border border-white/20">04-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Replace monthly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Blower Motor</td>
+          <td class="px-4 py-2 border border-white/20">04-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">90%</td>
+          <td class="px-4 py-2 border border-white/20">04-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Lubricate bearings</td>
+        </tr>
+
+        <!-- Steering -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="2" class="px-4 py-2 border border-white/20">Steering</td>
+          <td class="px-4 py-2 border border-white/20">Rack & Pinion</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Check fluid quarterly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Steering Column</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">93%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No play detected</td>
+        </tr>
+
+        <!-- Chassis & Body -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="3" class="px-4 py-2 border border-white/20">Chassis & Body</td>
+          <td class="px-4 py-2 border border-white/20">Frame</td>
+          <td class="px-4 py-2 border border-white/20">01-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">96%</td>
+          <td class="px-4 py-2 border border-white/20">01-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No cracks/rust</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Doors</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">92%</td>
+          <td class="px-4 py-2 border border-white/20">02-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Lubricate hinges monthly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Windows</td>
+          <td class="px-4 py-2 border border-white/20">02-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">93%</td>
+          <td class="px-4 py-2 border border-white/20">02-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Check seals monthly</td>
+        </tr>
+
+        <!-- Battery / Electrical -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="2" class="px-4 py-2 border border-white/20">Battery / Electrical</td>
+          <td class="px-4 py-2 border border-white/20">Battery</td>
+          <td class="px-4 py-2 border border-white/20">01-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Fair</td>
+          <td class="px-4 py-2 border border-white/20">80%</td>
+          <td class="px-4 py-2 border border-white/20">01-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Monitor charging rate</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Wiring / Fuses</td>
+          <td class="px-4 py-2 border border-white/20">01-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">01-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No shorts detected</td>
+        </tr>
+
+        <!-- Lights & Indicators -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="3" class="px-4 py-2 border border-white/20">Lights & Indicators</td>
+          <td class="px-4 py-2 border border-white/20">Headlights</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">98%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">All functioning</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Indicators</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">97%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">No faults</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Interior Lights</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">95%</td>
+          <td class="px-4 py-2 border border-white/20">05-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">All working</td>
+        </tr>
+
+        <!-- Tires -->
+        <tr class="hover:bg-white/20 transition">
+          <td rowspan="4" class="px-4 py-2 border border-white/20">Tires</td>
+          <td class="px-4 py-2 border border-white/20">Front Left</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">88%</td>
+          <td class="px-4 py-2 border border-white/20">03-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Rotate monthly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Front Right</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">88%</td>
+          <td class="px-4 py-2 border border-white/20">03-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Rotate monthly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Rear Left</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">85%</td>
+          <td class="px-4 py-2 border border-white/20">03-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Rotate monthly</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">Rear Right</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Good</td>
+          <td class="px-4 py-2 border border-white/20">85%</td>
+          <td class="px-4 py-2 border border-white/20">03-Apr-2026</td>
+          <td class="px-4 py-2 border border-white/20">Rotate monthly</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- Driver & Conductor History -->
+    <section class="py-12 max-w-6xl mx-auto px-6">
+  <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8">
+    <h3 class="text-2xl font-semibold mb-6 text-white text-center">Driver & Conductor History</h3>
+
+    <table class="w-full table-auto border-collapse border border-white/20 text-white/90 rounded-lg">
+      <thead>
+        <tr class="bg-white/10 text-white/80">
+          <th class="px-4 py-2 border border-white/20">Driver ID</th>
+          <th class="px-4 py-2 border border-white/20">Conductor ID</th>
+          <th class="px-4 py-2 border border-white/20">Route Number</th>
+          <th class="px-4 py-2 border border-white/20">Source</th>
+          <th class="px-4 py-2 border border-white/20">Destination</th>
+          <th class="px-4 py-2 border border-white/20">Date</th>
+          <th class="px-4 py-2 border border-white/20">Notes</th>
+        </tr>
+      </thead>
+      <tbody class="text-white/90">
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">D-001</td>
+          <td class="px-4 py-2 border border-white/20">C-101</td>
+          <td class="px-4 py-2 border border-white/20">7924DH</td>
+          <td class="px-4 py-2 border border-white/20">Mumbai</td>
+          <td class="px-4 py-2 border border-white/20">Pune</td>
+          <td class="px-4 py-2 border border-white/20">01-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">No incidents</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">D-002</td>
+          <td class="px-4 py-2 border border-white/20">C-102</td>
+          <td class="px-4 py-2 border border-white/20">7925DH</td>
+          <td class="px-4 py-2 border border-white/20">Nashik</td>
+          <td class="px-4 py-2 border border-white/20">Aurangabad</td>
+          <td class="px-4 py-2 border border-white/20">03-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Minor delay</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">D-003</td>
+          <td class="px-4 py-2 border border-white/20">C-103</td>
+          <td class="px-4 py-2 border border-white/20">7926DH</td>
+          <td class="px-4 py-2 border border-white/20">Thane</td>
+          <td class="px-4 py-2 border border-white/20">Vasai</td>
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">On time</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="py-12 max-w-7xl mx-auto px-6">
+  <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8">
+    <h3 class="text-2xl font-semibold mb-6 text-white text-center">Repairs & Breakdown History</h3>
+
+    <table class="w-full table-auto border-collapse border border-white/20 text-white/90 rounded-lg">
+      <thead>
+        <tr class="bg-white/10 text-white/80">
+          <th class="px-4 py-2 border border-white/20">Date</th>
+          <th class="px-4 py-2 border border-white/20">Breakdown</th>
+          <th class="px-4 py-2 border border-white/20">Repair</th>
+          <th class="px-4 py-2 border border-white/20">Service Type</th>
+          <th class="px-4 py-2 border border-white/20">Cause of Breakdown</th>
+          <th class="px-4 py-2 border border-white/20">Cause of Repair</th>
+          <th class="px-4 py-2 border border-white/20">Action Taken</th>
+        </tr>
+      </thead>
+      <tbody class="text-white/90">
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Engine Overheat</td>
+          <td class="px-4 py-2 border border-white/20">Radiator Replacement</td>
+          <td class="px-4 py-2 border border-white/20">Major Service</td>
+          <td class="px-4 py-2 border border-white/20">Coolant leak</td>
+          <td class="px-4 py-2 border border-white/20">Radiator failure</td>
+          <td class="px-4 py-2 border border-white/20">Replaced radiator, refilled coolant</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">12-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Brake Failure</td>
+          <td class="px-4 py-2 border border-white/20">Brake Pads & Fluid Replaced</td>
+          <td class="px-4 py-2 border border-white/20">Emergency Repair</td>
+          <td class="px-4 py-2 border border-white/20">Worn brake pads</td>
+          <td class="px-4 py-2 border border-white/20">Brake performance drop</td>
+          <td class="px-4 py-2 border border-white/20">Replaced pads, topped up fluid</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">18-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">AC Not Cooling</td>
+          <td class="px-4 py-2 border border-white/20">AC Compressor Serviced</td>
+          <td class="px-4 py-2 border border-white/20">Routine Service</td>
+          <td class="px-4 py-2 border border-white/20">Compressor inefficiency</td>
+          <td class="px-4 py-2 border border-white/20">Wear over time</td>
+          <td class="px-4 py-2 border border-white/20">Lubricated compressor, replaced filters</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">25-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">Suspension Noise</td>
+          <td class="px-4 py-2 border border-white/20">Shock Absorbers Replaced</td>
+          <td class="px-4 py-2 border border-white/20">Preventive Maintenance</td>
+          <td class="px-4 py-2 border border-white/20">Worn shocks</td>
+          <td class="px-4 py-2 border border-white/20">Reduced ride comfort</td>
+          <td class="px-4 py-2 border border-white/20">Installed new shocks, lubricated linkages</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+    <!-- Dashcam Footage Table -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-16">
+      <h3 class="text-2xl font-semibold mb-4 text-center text-white">Dashcam Footage</h3>
+      <div class="flex justify-center mb-4">
+        <select id="dashcam" class="bg-white/10 text-white px-4 py-2 rounded-lg backdrop-blur-md">
+          <option value="">Select Date</option>
+          <option value="2025-10-01">2025-10-01</option>
+          <option value="2025-10-02">2025-10-02</option>
+          <option value="2025-10-03">2025-10-03</option>
+          <option value="2025-10-04">2025-10-04</option>
+        </select>
+      </div>
+      <table class="w-full text-white/90 table-auto border-collapse border border-white/20 rounded-lg" id="dashcam-table">
+        <thead>
+          <tr class="bg-white/10">
+            <th class="px-4 py-2 border border-white/20">Time</th>
+            <th class="px-4 py-2 border border-white/20">Event</th>
+            <th class="px-4 py-2 border border-white/20">Location</th>
+          </tr>
+        </thead>
+        <tbody id="dashcam-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="text-center py-6 text-white/80">
+    © 2025 Bus Comfort Monitor
+  </footer>
+
+  <!-- JS for Dashcam Table -->
+  <script>
+    const dashcamData = {
+      "2025-10-01": [
+        { time: "08:15", event: "Passenger boarding", location: "Stop A" },
+        { time: "08:45", event: "Sharp turn", location: "Corner B" },
+        { time: "09:10", event: "Bus stopped", location: "Stop C" }
+      ],
+      "2025-10-02": [
+        { time: "07:50", event: "Door malfunction", location: "Depot" },
+        { time: "08:30", event: "Sudden brake", location: "Stop D" }
+      ],
+      "2025-10-03": [
+        { time: "09:00", event: "Passenger dispute", location: "Stop E" },
+        { time: "09:25", event: "Speeding", location: "Highway 1" }
+      ],
+      "2025-10-04": [
+        { time: "10:00", event: "Fuel refill", location: "Depot" },
+        { time: "10:30", event: "Smooth ride", location: "Highway 2" }
+      ]
+    };
+
+    const dashcamSelect = document.getElementById('dashcam');
+    const dashcamBody = document.getElementById('dashcam-body');
+    const dashcamTable = document.getElementById('dashcam-table');
+
+    dashcamSelect.addEventListener('change', () => {
+      const date = dashcamSelect.value;
+      dashcamBody.innerHTML = '';
+      if(date && dashcamData[date]){
+        dashcamData[date].forEach(item => {
+          const row = `<tr class="hover:bg-white/20 transition">
+            <td class="px-4 py-2 border border-white/20">${item.time}</td>
+            <td class="px-4 py-2 border border-white/20">${item.event}</td>
+            <td class="px-4 py-2 border border-white/20">${item.location}</td>
+          </tr>`;
+          dashcamBody.innerHTML += row;
+        });
+        dashcamTable.classList.remove('hidden');
+      } else {
+        dashcamTable.classList.add('hidden');
+      }
+    });
+
+    dashcamTable.classList.add('hidden');
+  </script>
+</body>
+</html>

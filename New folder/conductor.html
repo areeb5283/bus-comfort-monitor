@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conductor — Bus Comfort Monitor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-700 via-sky-600 to-blue-500 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/10 backdrop-blur-lg shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold tracking-wide">Bus Comfort Monitor</h1>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-yellow-300">Home</a>
+        <a href="vehicles.html" class="hover:text-yellow-300">Vehicles</a>
+        <a href="maintenance.html" class="hover:text-yellow-300">Maintenance</a>
+        <a href="driver.html" class="hover:text-yellow-300">Driver</a>
+        <a href="conductor.html" class="hover:text-yellow-300">Conductor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-32 max-w-4xl mx-auto px-6">
+    <!-- Conductor Profile Card -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8">
+      <h2 class="text-3xl font-bold mb-6 text-center text-white">Conductor Profile — Rahul Sharma</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <p><span class="font-semibold">Name:</span> Rahul Sharma</p>
+        <p><span class="font-semibold">Employee ID:</span> C-2025-007</p>
+        <p><span class="font-semibold">Assigned Bus:</span> 7924/DH</p>
+        <p><span class="font-semibold">Experience:</span> 5 Years</p>
+        <p><span class="font-semibold">Contact:</span> +91 91234 56789</p>
+        <p><span class="font-semibold">Last Training:</span> 05-Apr-2025</p>
+      </div>
+    </div>
+
+    <section class="py-12 max-w-7xl mx-auto px-6">
+  <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8">
+    <h3 class="text-2xl font-semibold mb-6 text-white text-center">Conductor Assignment History</h3>
+
+    <table class="w-full table-auto border-collapse border border-white/20 text-white/90 rounded-lg">
+      <thead>
+        <tr class="bg-white/10 text-white/80">
+          <th class="px-4 py-2 border border-white/20">Date</th>
+          <th class="px-4 py-2 border border-white/20">Route Number</th>
+          <th class="px-4 py-2 border border-white/20">Bus Number</th>
+          <th class="px-4 py-2 border border-white/20">Shift</th>
+          <th class="px-4 py-2 border border-white/20">Start Time</th>
+          <th class="px-4 py-2 border border-white/20">End Time</th>
+          <th class="px-4 py-2 border border-white/20">Completed</th>
+          <th class="px-4 py-2 border border-white/20">Cause if Not Completed</th>
+        </tr>
+      </thead>
+      <tbody class="text-white/90">
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">05-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">7924DH</td>
+          <td class="px-4 py-2 border border-white/20">MH12-AB-1234</td>
+          <td class="px-4 py-2 border border-white/20">Morning</td>
+          <td class="px-4 py-2 border border-white/20">06:00</td>
+          <td class="px-4 py-2 border border-white/20">12:00</td>
+          <td class="px-4 py-2 border border-white/20">Yes</td>
+          <td class="px-4 py-2 border border-white/20">-</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">06-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">7925DH</td>
+          <td class="px-4 py-2 border border-white/20">MH12-AB-1235</td>
+          <td class="px-4 py-2 border border-white/20">Evening</td>
+          <td class="px-4 py-2 border border-white/20">14:00</td>
+          <td class="px-4 py-2 border border-white/20">20:00</td>
+          <td class="px-4 py-2 border border-white/20">No</td>
+          <td class="px-4 py-2 border border-white/20">Bus breakdown</td>
+        </tr>
+        <tr class="hover:bg-white/20 transition">
+          <td class="px-4 py-2 border border-white/20">07-Oct-2025</td>
+          <td class="px-4 py-2 border border-white/20">7926DH</td>
+          <td class="px-4 py-2 border border-white/20">MH12-AB-1236</td>
+          <td class="px-4 py-2 border border-white/20">Morning</td>
+          <td class="px-4 py-2 border border-white/20">06:00</td>
+          <td class="px-4 py-2 border border-white/20">12:00</td>
+          <td class="px-4 py-2 border border-white/20">Yes</td>
+          <td class="px-4 py-2 border border-white/20">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- Issues / Alerts -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8">
+      <h3 class="text-2xl font-semibold mb-4 text-center text-white">Alerts & Performance Tips</h3>
+      <ul class="space-y-4">
+        <li class="flex justify-between items-center bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">
+          ⚠ Ticket irregularities
+          <span class="text-white/80 italic">Ensure all tickets are logged properly.</span>
+        </li>
+        <li class="flex justify-between items-center bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">
+          ⚠ Passenger complaints
+          <span class="text-white/80 italic">Address disputes calmly and log incidents.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Assigned Buses -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-16">
+      <h3 class="text-2xl font-semibold mb-4 text-center text-white">Assigned Buses</h3>
+      <ul class="space-y-3 text-center">
+        <li class="bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">Bus 7924/DH</li>
+        <li class="bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">Bus 7901/XY</li>
+        <li class="bg-white/10 p-4 rounded-xl shadow hover:bg-white/20 transition">Bus 7855/AB</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="text-center py-6 text-white/80">
+    © 2025 Bus Comfort Monitor
+  </footer>
+</body>
+</html>

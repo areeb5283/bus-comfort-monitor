@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicles — Bus Comfort Monitor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-700 via-sky-600 to-blue-500 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/10 backdrop-blur-lg shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold tracking-wide">Bus Comfort Monitor</h1>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-yellow-300">Home</a>
+        <a href="vehicles.html" class="hover:text-yellow-300">Vehicles</a>
+        <a href="maintenance.html" class="hover:text-yellow-300">Maintenance</a>
+        <a href="driver.html" class="hover:text-yellow-300">Driver</a>
+        <a href="conductor.html" class="hover:text-yellow-300">Conductor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-32 max-w-6xl mx-auto px-6">
+    <!-- Vehicles Dashboard Header -->
+    <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8 mb-8 text-center">
+      <h2 class="text-3xl font-bold text-white">Vehicles Dashboard</h2>
+      <p class="text-white/80 mt-2">Overview of all buses in the fleet with registration, status, and assigned personnel.</p>
+    </div>
+
+    <!-- Vehicle Cards Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <!-- Bus Card Example -->
+      <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-6 hover:bg-white/30 transition">
+        <h3 class="text-xl font-semibold mb-2 text-white">Bus 7924/DH</h3>
+        <p><span class="font-semibold">Type:</span> Tata Marcopolo</p>
+        <p><span class="font-semibold">PUC Expiry:</span> 12-Nov-2025</p>
+        <p><span class="font-semibold">Fitness Expiry:</span> 20-Jan-2026</p>
+        <p><span class="font-semibold">Driver:</span> John Doe</p>
+        <p><span class="font-semibold">Conductor:</span> Rahul Sharma</p>
+        <a href="bus-7924DH.html" class="text-yellow-300 font-semibold hover:underline mt-2 inline-block">View Details</a>
+      </div>
+
+      <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-6 hover:bg-white/30 transition">
+        <h3 class="text-xl font-semibold mb-2 text-white">Bus 7901/XY</h3>
+        <p><span class="font-semibold">Type:</span> Volvo 9700</p>
+        <p><span class="font-semibold">PUC Expiry:</span> 18-Nov-2025</p>
+        <p><span class="font-semibold">Fitness Expiry:</span> 25-Jan-2026</p>
+        <p><span class="font-semibold">Driver:</span> Alice Roy</p>
+        <p><span class="font-semibold">Conductor:</span> Bob Kumar</p>
+        <a href="bus-7901XY.html" class="text-yellow-300 font-semibold hover:underline mt-2 inline-block">View Details</a>
+      </div>
+
+      <div class="bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-6 hover:bg-white/30 transition">
+        <h3 class="text-xl font-semibold mb-2 text-white">Bus 7855/AB</h3>
+        <p><span class="font-semibold">Type:</span> Ashok Leyland</p>
+        <p><span class="font-semibold">PUC Expiry:</span> 20-Nov-2025</p>
+        <p><span class="font-semibold">Fitness Expiry:</span> 28-Jan-2026</p>
+        <p><span class="font-semibold">Driver:</span> Michael Roy</p>
+        <p><span class="font-semibold">Conductor:</span> Samir Khan</p>
+        <a href="bus-7855AB.html" class="text-yellow-300 font-semibold hover:underline mt-2 inline-block">View Details</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Fetch buses from API
+fetch('http://127.0.0.1:5000/api/buses')
+  .then(response => response.json())
+  .then(data => {
+    console.log('Buses:', data);
+    // Display the data dynamically
+  });mn
+  </script>
+
+  <footer class="text-center py-6 text-white/80">
+    © 2025 Bus Comfort Monitor
+  </footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Comfort Monitor — Home</title>
+
+  <!-- ✅ Tailwind CSS via CDN (no setup needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ✅ Google Font for modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Smooth animation for metric updates */
+    .fade {
+      transition: all 0.5s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-700 via-sky-600 to-blue-500 text-white min-h-screen">
+
+  <!-- 🔹 NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/10 backdrop-blur-lg shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold tracking-wide">Bus Comfort Monitor</h1>
+
+      <!-- Navigation links -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-yellow-300">Home</a>
+        <a href="driver.html" class="hover:text-yellow-300">Driver</a>
+        <a href="conductor.html" class="hover:text-yellow-300">Conductor</a>
+        <a href="vehicles.html" class="hover:text-yellow-300">Vehicles</a>
+        <a href="maintenance.html" class="hover:text-yellow-300">Maintenance</a>
+      </nav>
+
+      <!-- Dark mode toggle -->
+      <button id="themeToggle" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 transition text-sm">
+        Toggle Theme
+      </button>
+    </div>
+  </header>
+
+  <!-- 🔹 HERO SECTION -->
+  <section class="pt-32 pb-20 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-6">A Smarter Way to Monitor Bus Comfort</h2>
+      <p class="text-lg text-white/90 mb-8">
+        Real-time dashboard to track passenger comfort, air quality, and predictive maintenance — powered by simulated IoT analytics.
+      </p>
+      <div class="space-x-4">
+        <a href="#simulation" class="px-6 py-3 bg-yellow-400 text-gray-900 rounded-lg font-semibold hover:bg-yellow-300 transition">View Live Demo</a>
+        <a href="#features" class="px-6 py-3 border border-white rounded-lg font-semibold hover:bg-white/20 transition">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 LIVE SIMULATION PANEL -->
+  <section id="simulation" class="py-16">
+    <div class="max-w-5xl mx-auto bg-white/20 backdrop-blur-md rounded-2xl shadow-xl p-8">
+      <h3 class="text-2xl font-semibold mb-6 text-center">Real-Time Comfort Simulation</h3>
+
+      <!-- Metrics Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div class="p-6 rounded-xl bg-white/20 fade" id="comfortCard">
+          <h4 class="font-semibold mb-2">Comfort Index</h4>
+          <p class="text-4xl font-bold" id="comfortValue">--</p>
+          <p class="text-sm text-white/70">Higher = better comfort</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white/20 fade" id="aqiCard">
+          <h4 class="font-semibold mb-2">Air Quality Index</h4>
+          <p class="text-4xl font-bold" id="aqiValue">--</p>
+          <p class="text-sm text-white/70">Lower = cleaner air</p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-white/20 fade" id="occCard">
+          <h4 class="font-semibold mb-2">Occupancy</h4>
+          <p class="text-4xl font-bold" id="occValue">--</p>
+          <p class="text-sm text-white/70">Passengers on board</p>
+        </div>
+      </div>
+
+      <!-- Start/Stop Buttons -->
+      <div class="mt-8 flex justify-center gap-4">
+        <button id="startSim" class="px-6 py-2 bg-green-500 hover:bg-green-600 rounded-lg font-semibold transition">Start Simulation</button>
+        <button id="stopSim" class="px-6 py-2 bg-red-500 hover:bg-red-600 rounded-lg font-semibold transition">Stop</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 HOW IT WORKS -->
+  <section class="py-20 bg-white/10 backdrop-blur-lg">
+    <div class="max-w-5xl mx-auto text-center">
+      <h3 class="text-3xl font-bold mb-8">How It Works</h3>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div class="p-6 bg-white/10 rounded-2xl">
+          <p class="text-5xl mb-4">📍</p>
+          <h4 class="font-semibold mb-2">Live Tracking</h4>
+          <p class="text-sm text-white/80">Each bus transmits simulated GPS and sensor data to the dashboard.</p>
+        </div>
+        <div class="p-6 bg-white/10 rounded-2xl">
+          <p class="text-5xl mb-4">🛰️</p>
+          <h4 class="font-semibold mb-2">Sensor Simulation</h4>
+          <p class="text-sm text-white/80">Air quality, temperature, and occupancy sensors update in real time.</p>
+        </div>
+        <div class="p-6 bg-white/10 rounded-2xl">
+          <p class="text-5xl mb-4">🤖</p>
+          <h4 class="font-semibold mb-2">Comfort Index AI</h4>
+          <p class="text-sm text-white/80">Data is processed to generate comfort levels and maintenance predictions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 KEY FEATURES -->
+  <section id="features" class="py-20">
+    <div class="max-w-6xl mx-auto text-center">
+      <h3 class="text-3xl font-bold mb-10">Key Features</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">Live Fleet Map</h4>
+          <p class="text-sm text-white/80">Displays simulated routes and ETAs for all buses.</p>
+        </div>
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">Comfort Alerts</h4>
+          <p class="text-sm text-white/80">Notifies when air quality or comfort drops below thresholds.</p>
+        </div>
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">Maintenance Logs</h4>
+          <p class="text-sm text-white/80">Tracks service history and predictive maintenance cycles.</p>
+        </div>
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">AI Insights</h4>
+          <p class="text-sm text-white/80">Predicts comfort trends and system health using simulated logic.</p>
+        </div>
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">Responsive UI</h4>
+          <p class="text-sm text-white/80">Adapts beautifully to mobile, tablet, or desktop screens.</p>
+        </div>
+        <div class="p-6 bg-white/20 rounded-xl hover:bg-white/30 transition">
+          <h4 class="font-semibold mb-2">Zero Hardware</h4>
+          <p class="text-sm text-white/80">Everything runs virtually — perfect for college demos!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 JS SCRIPT -->
+  <script>
+    // === Theme Toggle ===
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('bg-gray-900');
+      document.body.classList.toggle('text-gray-100');
+    });
+
+    // === Simulation Variables ===
+    let simInterval;
+
+    const comfortVal = document.getElementById("comfortValue");
+    const aqiVal = document.getElementById("aqiValue");
+    const occVal = document.getElementById("occValue");
+
+    const comfortCard = document.getElementById("comfortCard");
+    const aqiCard = document.getElementById("aqiCard");
+    const occCard = document.getElementById("occCard");
+
+    // === Random Number Generator ===
+    const random = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    // === Start Simulation ===
+    document.getElementById("startSim").addEventListener("click", () => {
+      if (simInterval) return;
+      simInterval = setInterval(() => {
+        const comfort = random(60, 95);
+        const aqi = random(80, 200);
+        const occ = random(10, 60);
+
+        comfortVal.textContent = comfort;
+        aqiVal.textContent = aqi;
+        occVal.textContent = occ;
+
+        // Change color based on value
+        comfortCard.className = comfort > 75 ? "p-6 rounded-xl bg-green-500/30 fade" : "p-6 rounded-xl bg-red-500/30 fade";
+        aqiCard.className = aqi < 120 ? "p-6 rounded-xl bg-green-500/30 fade" : "p-6 rounded-xl bg-yellow-500/30 fade";
+        occCard.className = occ < 45 ? "p-6 rounded-xl bg-green-500/30 fade" : "p-6 rounded-xl bg-orange-500/30 fade";
+      }, 2000);
+    });
+
+    // === Stop Simulation ===
+    document.getElementById("stopSim").addEventListener("click", () => {
+      clearInterval(simInterval);
+      simInterval = null;
+    });
+  </script>
+</body>
+</html>
